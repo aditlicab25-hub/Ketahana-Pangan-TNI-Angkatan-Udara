@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Ketahanan Pangan TNI AU — Swa Bhuwana Paksa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="tniau-dashboard">
+    <!-- TOP BAR RESMI -->
+    <div class="au-topbar">
+        <div class="wrapper topbar-inner">
+            <span class="topbar-unit">MARKAS BESAR TNI ANGKATAN UDARA &bull; SWA BHUWANA PAKSA</span>
+            <span id="status-sinkron" class="status-badge">Mode Lokal (Siap Sinkronisasi Cloud)</span>
+        </div>
+    </div>
+
+    <!-- 1. SEMANTIC <header> -->
+    <header class="au-header">
+        <div class="wrapper header-flex">
+            <div class="header-brand">
+                <div class="logo-sbp" aria-label="Lambang Swa Bhuwana Paksa">
+                    <img
+                        src="logo-sbp.png"
+                        alt="Lambang Swa Bhuwana Paksa"
+                        onload="this.classList.add('is-loaded')"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.add('is-visible');"
+                    >
+                    <svg class="sbp-fallback-svg" viewBox="0 0 100 100" width="76" height="76" role="img" aria-label="Logo Swa Bhuwana Paksa">
+                        <defs>
+                            <radialGradient id="sbpMedallion" cx="50%" cy="38%" r="62%">
+                                <stop offset="0%" stop-color="#126994"/>
+                                <stop offset="68%" stop-color="#06344a"/>
+                                <stop offset="100%" stop-color="#021324"/>
+                            </radialGradient>
+                            <linearGradient id="sbpGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fde68a"/>
+                                <stop offset="48%" stop-color="#f5b027"/>
+                                <stop offset="100%" stop-color="#b45309"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="46" fill="url(#sbpMedallion)" stroke="url(#sbpGold)" stroke-width="3.5"/>
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(253,230,138,0.45)" stroke-width="1" stroke-dasharray="3 2"/>
+                        <path d="M50 20 L53.5 29.5 L63.5 30 L55.6 36.2 L58.4 46 L50 40.3 L41.6 46 L44.4 36.2 L36.5 30 L46.5 29.5 Z" fill="url(#sbpGold)"/>
+                        <path d="M14 48 Q31 38 45 47 Q32 51 14 48 Z" fill="url(#sbpGold)" opacity="0.92"/>
+                        <path d="M86 48 Q69 38 55 47 Q68 51 86 48 Z" fill="url(#sbpGold)" opacity="0.92"/>
+                        <path d="M21 56 Q34 49 45 55 Q34 58 21 56 Z" fill="#fde68a" opacity="0.8"/>
+                        <path d="M79 56 Q66 49 55 55 Q66 58 79 56 Z" fill="#fde68a" opacity="0.8"/>
+                        <path d="M13 67 Q50 59 87 67 L84 80 Q50 72 16 80 Z" fill="#031629" stroke="url(#sbpGold)" stroke-width="1.6"/>
+                        <text x="50" y="74.5" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="800" letter-spacing="0.7">SWA BHUWANA PAKSA</text>
+                    </svg>
+                </div>
+                <div class="header-kiri">
+                    <span class="tag-mabes">&#9733; TNI ANGKATAN UDARA &bull; SWA BHUWANA PAKSA</span>
+                    <h1>DASHBOARD KETAHANAN PANGAN TNI AU</h1>
+                    <p>Sistem Pelaporan Berjenjang: Satuan / Lanud &rarr; KODAU I, II, III &rarr; Mabes TNI AU</p>
+                </div>
+            </div>
+
+            <div class="header-kanan">
+                <span class="badge-kodau-top k1-bg">KODAU I</span>
+                <span class="badge-kodau-top k2-bg">KODAU II</span>
+                <span class="badge-kodau-top k3-bg">KODAU III</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. SEMANTIC <nav> -->
+    <nav class="au-nav" aria-label="Navigasi Utama">
+        <div class="wrapper nav-inner">
+            <ul class="nav-list">
+                <li><a href="#bagian-input">Input Laporan</a></li>
+                <li><a href="#bagian-output">Rekap &amp; Tabel Data</a></li>
+                <li><a href="#tatacara-pengisian">Tata Cara Pengisian</a></li>
+                <li><a href="#narahubung-box">Narahubung</a></li>
+            </ul>
+            <span class="nav-meta">Komando Utama &bull; Pelaporan Resmi</span>
+        </div>
+    </nav>
+
+    <!-- 3. SEMANTIC <main> -->
+    <main class="wrapper">
+        <!-- 4. SEMANTIC <section>: RINGKASAN KPI -->
+        <section class="kpi-strip" aria-label="Ringkasan Data Ketahanan Pangan">
+            <div class="kpi-card kpi-navy">
+                <span class="kpi-label">Total Laporan</span>
+                <strong id="kpi-jumlah" class="kpi-value">0 Data</strong>
+                <span class="kpi-sub">Sesuai filter aktif</span>
+            </div>
+            <div class="kpi-card kpi-sky">
+                <span class="kpi-label">Total Luas Lahan</span>
+                <strong id="total-luas" class="kpi-value">0 M</strong>
+                <span class="kpi-sub">Satuan Meter (M)</span>
+            </div>
+            <div class="kpi-card kpi-gold">
+                <span class="kpi-label">Total Hasil Panen</span>
+                <strong id="total-hasil" class="kpi-value">0 Ton</strong>
+                <span class="kpi-sub">Satuan Ton</span>
+            </div>
+            <div class="kpi-card kpi-emerald">
+                <span class="kpi-label">Wilayah Komando</span>
+                <strong class="kpi-value">KODAU I – III</strong>
+                <span class="kpi-sub">Seluruh Lanud Terdaftar</span>
+            </div>
+        </section>
+
+        <div class="grid-layout">
+            <!-- KOLOM KIRI -->
+            <div class="kolom-kiri">
+                <section id="bagian-input" class="panel panel-input" aria-label="Form Input Ketahanan Pangan">
+                    <div class="panel-head">
+                        <h2 id="judul-form">Input Laporan</h2>
+                        <span class="panel-tag tag-gold">FORM INPUT</span>
+                    </div>
+                    <form id="form-pangan">
+                        <div class="field">
+                            <label for="kodau">KODAU *</label>
+                            <select id="kodau" required>
+                                <option value="">-- Pilih KODAU --</option>
+                                <option value="KODAU I">KODAU I</option>
+                                <option value="KODAU II">KODAU II</option>
+                                <option value="KODAU III">KODAU III</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="lanud">Satuan / Lanud *</label>
+                            <select id="lanud" required disabled>
+                                <option value="">-- Pilih KODAU Terlebih Dahulu --</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="tanggal">Tanggal *</label>
+                            <input type="date" id="tanggal" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="sektor">Sektor *</label>
+                            <select id="sektor" required>
+                                <option value="Pertanian">Pertanian</option>
+                                <option value="Perikanan">Perikanan</option>
+                                <option value="Peternakan">Peternakan</option>
+                                <option value="Perkebunan">Perkebunan</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="komoditas">Komoditas *</label>
+                            <input type="text" id="komoditas" placeholder="Contoh: Padi, Jagung, Nila" required>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="masa-tanam">Masa Tanam *</label>
+                                <input type="date" id="masa-tanam" required>
+                            </div>
+                            <div class="field">
+                                <label for="masa-panen">Masa Panen *</label>
+                                <input type="date" id="masa-panen" required>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="luas">Luas (M) *</label>
+                                <input type="number" id="luas" step="0.01" min="0" placeholder="0.00" required>
+                            </div>
+                            <div class="field">
+                                <label for="hasil">Hasil Panen (Ton) *</label>
+                                <input type="number" id="hasil" step="0.01" min="0" placeholder="0.00" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="pelapor">Perwira / Petugas Pelapor *</label>
+                            <input type="text" id="pelapor" placeholder="Pangkat, Nama, NRP" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="btn-simpan-form" class="btn-submit">Simpan Laporan</button>
+                            <button type="button" id="btn-batal-edit" class="btn-batal" hidden>Batal</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- 5. SEMANTIC <aside>: NARAHUBUNG -->
+                <aside id="narahubung-box" class="panel panel-kontak" aria-label="Narahubung">
+                    <div class="panel-head">
+                        <h2>Narahubung</h2>
+                        <span class="panel-tag tag-sky">KONTAK RESMI</span>
+                    </div>
+                    <div class="kontak-item">
+                        <strong>Kapten Kes Suyanto</strong>
+                        <a href="tel:081322516078">No. HP / WA: 081322516078</a>
+                    </div>
+                    <div class="kontak-item">
+                        <strong>Sertu Aditya Rachma Wijaya</strong>
+                        <a href="tel:085701297615">No. HP / WA: 085701297615</a>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- KOLOM KANAN: <section> OUTPUT TABEL & 6. SEMANTIC <article> TATA CARA -->
+            <section id="bagian-output" class="panel panel-output" aria-label="Output Data Ketahanan Pangan">
+                <div class="output-top">
+                    <div class="panel-head output-title">
+                        <h2>Output Data Laporan</h2>
+                        <span class="panel-tag tag-navy">TABEL RESMI</span>
+                    </div>
+                    <button type="button" id="btn-download-excel" class="btn-excel">Download Excel</button>
+                </div>
+
+                <div class="filter-row">
+                    <select id="filter-kodau" aria-label="Filter KODAU">
+                        <option value="ALL">Semua KODAU</option>
+                        <option value="KODAU I">KODAU I</option>
+                        <option value="KODAU II">KODAU II</option>
+                        <option value="KODAU III">KODAU III</option>
+                    </select>
+                    <input type="text" id="filter-cari" placeholder="Cari Lanud / Komoditas / Sektor / Pelapor...">
+                </div>
+
+                <p class="hint-text">
+                    Terbuka untuk semua pengguna: klik sel langsung untuk mengedit, klik <strong>Edit</strong> untuk memuat ke form, atau klik <strong>Hapus</strong> kapan saja.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="sheet-table">
+                        <thead>
+                            <tr>
+                                <th class="col-no">No</th>
+                                <th>Tanggal</th>
+                                <th>KODAU</th>
+                                <th>Lanud</th>
+                                <th>Sektor</th>
+                                <th>Komoditas</th>
+                                <th>Masa Tanam</th>
+                                <th>Masa Panen</th>
+                                <th>Luas (M)</th>
+                                <th>Hasil (Ton)</th>
+                                <th>Pelapor</th>
+                                <th class="col-aksi">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="output-tbody"></tbody>
+                    </table>
+                </div>
+
+                <!-- 6. SEMANTIC <article>: TATA CARA PENGISIAN DATA -->
+                <article id="tatacara-pengisian" class="tatacara-box">
+                    <h3>Tata Cara Pengisian Data</h3>
+                    <ol class="tatacara-list">
+                        <li><strong>Pilih KODAU &amp; Satuan / Lanud:</strong> Tentukan wilayah <strong>KODAU</strong> terlebih dahulu pada form input, lalu pilih nama <strong>Satuan / Lanud</strong> yang sesuai.</li>
+                        <li><strong>Isi Tanggal &amp; Sektor:</strong> Pilih tanggal pelaporan serta sektor kegiatan (<em>Pertanian</em>, <em>Perikanan</em>, <em>Peternakan</em>, atau <em>Perkebunan</em>).</li>
+                        <li><strong>Catat Komoditas, Masa Tanam, Masa Panen, Luas &amp; Hasil Panen:</strong> Tuliskan jenis komoditas, pilih tanggal <strong>Masa Tanam</strong> dan <strong>Masa Panen</strong>, masukkan luas lahan dalam satuan <strong>M</strong>, dan hasil panen dalam satuan <strong>Ton</strong> menggunakan angka desimal bila perlu.</li>
+                        <li><strong>Cantumkan Identitas Pelapor:</strong> Isi nama, pangkat, dan NRP perwira atau petugas pelapor secara lengkap, kemudian klik <strong>Simpan Laporan</strong>.</li>
+                        <li><strong>Edit / Update Langsung di Tabel:</strong> Klik langsung pada sel tabel atau tekan tombol <strong>Edit</strong> untuk memperbarui data ke form, atau tekan <strong>Hapus</strong> untuk menghapus data. Total luas dan hasil akan otomatis terhitung ulang.</li>
+                        <li><strong>Filter, Pencarian &amp; Download Excel:</strong> Gunakan dropdown filter KODAU atau kolom pencarian untuk menyaring data, lalu klik <strong>Download Excel</strong> untuk mengunduh rekap data.</li>
+                    </ol>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <!-- 7. SEMANTIC <footer> -->
+    <footer class="au-footer">
+        <div class="wrapper footer-inner">
+            <strong>TNI ANGKATAN UDARA &bull; SWA BHUWANA PAKSA</strong>
+            <span>Dashboard Pelaporan Ketahanan Pangan Berjenjang</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
